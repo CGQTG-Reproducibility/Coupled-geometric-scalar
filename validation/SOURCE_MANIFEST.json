@@ -10,6 +10,12 @@
       "source_relative_path": "Model_F2/05_Final_F1_F2_Comparison/code/compare_F1_F2_background.py"
     },
     {
+      "public_path": "manuscript_figures/data/F1_phase3D_orbits_visual_v2.csv.gz",
+      "git_blob_sha1": "bd112a081dbf864c20e7e285f29daf2ffe1c774e",
+      "bytes": 2844922,
+      "source_relative_path": "Graphic_F1_F_2/data/F1_phase3D_orbits_visual_v2.csv.gz"
+    },
+    {
       "public_path": "manuscript_figures/data/F1_phase3D_surface_faces_recalc.csv.gz",
       "git_blob_sha1": "9ebb085f115ce831977dc69b35504e9434086894",
       "bytes": 547147,
@@ -34,6 +40,12 @@
       "source_relative_path": "Graphic_F1_F_2/data/F1_phase3D_surface_vertices_visual_v2.csv.gz"
     },
     {
+      "public_path": "manuscript_figures/data/F2_phase3D_orbits_visual_v2.csv.gz",
+      "git_blob_sha1": "928d77d7377f15cb146deb833d77575b3eb82e5d",
+      "bytes": 2865813,
+      "source_relative_path": "Graphic_F1_F_2/data/F2_phase3D_orbits_visual_v2.csv.gz"
+    },
+    {
       "public_path": "manuscript_figures/data/F2_phase3D_surface_faces_recalc.csv.gz",
       "git_blob_sha1": "1206d8ac7740749f3df91d42e135fa765e8aac5f",
       "bytes": 608308,
@@ -44,6 +56,12 @@
       "git_blob_sha1": "012dcfd057428802af04b7d0aa94e54bd7bd8bb5",
       "bytes": 51993,
       "source_relative_path": "Graphic_F1_F_2/data/F2_phase3D_surface_faces_visual_v2.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/data/F2_phase3D_surface_vertices_recalc.csv.gz",
+      "git_blob_sha1": "dc318c638511745806597166421a26783f0239dd",
+      "bytes": 1082630,
+      "source_relative_path": "Graphic_F1_F_2/data/F2_phase3D_surface_vertices_recalc.csv.gz"
     },
     {
       "public_path": "manuscript_figures/data/F2_phase3D_surface_vertices_visual_v2.csv.gz",

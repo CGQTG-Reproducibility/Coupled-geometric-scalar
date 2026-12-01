@@ -1,0 +1,36 @@
+name: Intensive 32-pair and full q0 mesh reconstruction
+on:
+  push:
+    paths:
+      - '.github/workflows/intensive-extended-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  numerical-reconstruction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install locked numerical environment
+        run: python -m pip install -r requirements-lock.txt
+      - name: Recompute 32 paired six-dimensional LHS experiments
+        run: python validation/audit_historical_campaigns.py --replay-matched-32
+      - name: Recompute complete F1 and F2 acceleration boundaries with coarse-grid sensitivity
+        run: python validation/audit_q0_surfaces.py --full --sensitivity
+      - name: Preserve reports and numerical comparison metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: intensive-extended-F1-F2-validation
+          path: |
+            validation/output/extended_historical_audit/
+            validation/output/extended_surface_audit/
+          if-no-files-found: warn

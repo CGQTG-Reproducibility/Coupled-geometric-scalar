@@ -67,3 +67,7 @@ Before claiming an archived paper release, verify mapping between *final manuscr
 The public historical ZIP substitutes account-identifying text in four documented files without changing physical formulae or numerical data. **A GitHub organization does not anonymize Git commit authors**. On 2026-12-01 the repository owner expressly chose to preserve the existing public commit author metadata, accepting the previously exposed personal email. This does not change older commits. To protect future commits, configure GitHub's email privacy and local Git `user.email` to an account-specific GitHub `noreply` address; these account settings cannot be configured by this repository.
 
 Contact the paper's corresponding author through the published paper, not via a private development repository.
+
+## Extended independent historical and q=0 surface validation
+
+The optional intensive checks, separate from the one-command referee quick reproduction, are documented in [`validation/EXTENDED_README.md`](validation/EXTENDED_README.md). They audit the archived 5,181 historical trial records **without claiming 5,181 stochastic reruns**; optionally reintegrate the distinct 32-pair local F1/F2 LHS comparison; and recalculate both original high-resolution q=0 meshes with a lower-resolution sensitivity test. All scientific sources, original compressed datasets and paper graphics are preserved. See GitHub Actions `Extended historical and q0 surface audit` and `Intensive 32-pair and full q0 mesh reconstruction` for independently downloadable reports.

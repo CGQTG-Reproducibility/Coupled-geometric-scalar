@@ -43,3 +43,27 @@ The original historical ZIPs include private upstream account/repository names. 
 - Independent numeric comparison with the accepted manuscript: **pending**.
 
 The release must remain flagged as incomplete until all relevant checks pass.
+
+## Single-file upload for the complete *historical* source/data archive
+
+The public release archive has been checked locally: 57 members, CRC valid, two
+original search campaigns (1,169 and 4,012 trial CSV records), 20 saved
+candidate-energy checks. Source scripts are preserved in the same archive.
+
+**To publish the archive (one browser upload, no GitHub Desktop):**
+1. Download `Coupled-geometric-scalar_PUBLIC_DRAFT.zip` supplied in ChatGPT.
+2. Rename the downloaded file **without extracting/recompressing** to
+   `historical_source_public.zip`.
+3. Navigate on GitHub to branch `referee/initial-reproducibility-package-20261201`
+   (not `main`), choose *Add file → Upload files*, drag this ZIP, then
+   *Commit changes* directly to that branch.
+4. The open PR #1 will update automatically. Its GitHub Actions check will run
+   `python reproduce.py --check` directly against the ZIP.
+
+**Original reviewed ZIP SHA256:**
+`8c1bba7dba7c560607e17615e5eb779e42ef5029bf83be463dc7d7346f682591`
+
+This archive covers the historical campaigns only. It is not a substitute for
+the separate pre-existing main-manuscript trajectory and plot-generation
+scripts; these still require a cross-check against the submitted manuscript.
+No independent clean-room FLRW numerical rerun is claimed at this stage.

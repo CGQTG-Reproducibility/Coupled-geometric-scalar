@@ -36,3 +36,7 @@ Go to Actions > Extended historical and q0 surface audit > Run workflow, on main
 - Full surface and resolution PASS must be checked in a distinct intensive run before claiming validated convergence.
 - Matched 32-pair PASS checks a local 6D comparison, not global 7D viability volume.
 - None of these steps predicts primordial coupled-CGQTG perturbation spectra.
+
+## Independently audited published survey data
+
+The four original survey CSVs supporting the manuscript's F1 114/244 and F2 105/239 counts are now independently checked by the historical audit, including unchanged Git blob SHA-1 fingerprints. In the **public** repository they are at `validation/surveys/`; the **private** original copies remain in `GI_SF_search_cascade/Model_F1/Sol4/tables/` and `GI_SF_search_cascade/Model_F2/04_Viable_Region/results/`. The public tables are byte-identical copies, not reconstructed or rounded data. Read `INTENSIVE_VALIDATION_RESULTS_2026-12-01.md` (in this directory) for completed full-mesh and local-LHS test results. The historical 5,181 stochastic integrations remain archived rather than individually reexecuted.

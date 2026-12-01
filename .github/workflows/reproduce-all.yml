@@ -5,6 +5,7 @@ on:
       - 'reproduce_all.py'
       - 'reproduce.py'
       - 'requirements.txt'
+      - 'requirements-lock.txt'
       - 'historical_source_public.zip'
       - 'manuscript_figures/**'
       - 'comparison/**'
@@ -23,7 +24,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install public referee environment
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements-lock.txt
       - name: Record actual environment versions
         run: python -m pip freeze > referee-installed-versions.txt
       - name: Execute full publicly available reproducibility workflow

@@ -1,6 +1,6 @@
 # Manuscript code and data availability statement (for authors)
 
-**Release condition:** use this text in a submitted/public manuscript only after PR #1 is merged into `main`, the release/tag and license are selected, the figure-to-source mapping has been checked against the exact final manuscript, and public author metadata have been reviewed.
+**Citation practice:** the public numerical package can be referenced after integration into `main`, using an immutable full commit SHA (rather than a moving branch). The author has confirmed that Section VI scientific programs, numerical data and figures are frozen. Exact final manuscript table/caption mapping should be checked as an editorial step. The owner has accepted existing public commit metadata. Licensing of historical contributed material is not a prerequisite to transparent scientific access, but reuse rights should not be assumed without a license.
 
 ## Suggested LaTeX (English)
 
@@ -26,4 +26,4 @@ GR-based background proxies, not predictions for the coupled
 theory's primordial perturbation spectra.
 ```
 
-The versioned release commit/DOI may be added when established; do not claim that a DOI or final release tag already exists. The archived trial records (1169 + 4012) are *historical data*, not newly rerun stochastic optimization.
+Record the full merged commit SHA in a versioned citation or supplement once known. A DOI and final release tag are optional and have not yet been established. The archived trial records (1169 + 4012) are *historical data*, not newly rerun stochastic optimization.

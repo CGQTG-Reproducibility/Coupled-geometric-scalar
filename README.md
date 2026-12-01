@@ -9,7 +9,7 @@
 On a machine with Python 3.11 and internet access, download or clone the **released** repository after PR #1 has been merged. From the repository root:
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-lock.txt
 python reproduce_all.py
 ```
 
@@ -58,9 +58,9 @@ At `N_end-60`, the *conditional GR-based homogeneous Hubble-flow proxies* are F1
 
 A successful reproduction establishes the consistency and reproducibility of the **homogeneous FLRW numerical evidence and the listed figures**, not stability of inhomogeneous perturbations, absence of ghosts/gradient instabilities, past-geodesic completeness, reheating, or exact primordial-spectrum predictions. The original randomized proposal sequence for all historical experiments has *not* been re-executed, although raw trials and algorithms are archived.
 
-The existing Python dependency list is constrained by version ranges, not yet locked to a unique environment file; GitHub Actions writes an actual installed-package freeze to each execution artifact.
+`requirements-lock.txt` pins the exact installed Python package versions captured from the successful 2026-12-01 GitHub Actions run 46640139961 (artifact 15485816176). `requirements.txt` remains the permissive compatibility range file. The primary one-command GitHub Actions workflow installs the pinned package set. Python 3.11 is used; Python patch release, platform image, operating-system libraries and wheel hashes remain unpinned. A clean successful run after introducing the lock should be confirmed before treating it as validated.
 
-Before claiming an archived paper release, verify mapping between *final manuscript* figures/tables and public outputs, pin a final release commit/tag, select a reuse license, review commit author metadata and optionally deposit a DOI-citable Zenodo snapshot.
+Before claiming an archived paper release, verify mapping between *final manuscript* figures/tables and public outputs, pin a final release commit/tag, review software/data reuse rights and licensing, review commit author metadata and optionally deposit a DOI-citable Zenodo snapshot.
 
 ## Privacy and preservation
 

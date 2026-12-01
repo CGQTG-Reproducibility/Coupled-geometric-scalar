@@ -1,0 +1,235 @@
+{
+  "schema": "cgqtg-public-figure-source-provenance/v1",
+  "note": "Exact Git blob equality verifies original byte content; this is not a new physics calculation. Historical source ZIP independently SHA256-pinned.",
+  "original_source_commit": "main (research repository at audit time, tree Git SHA 419609ce19b9d6dcd130de99ec7d457aa9d1295e)",
+  "source_files": [
+    {
+      "public_path": "comparison/compare_F1_F2_background.py",
+      "git_blob_sha1": "02d8c262d3bff3a5fe36bcc9674a3094bd042819",
+      "bytes": 9880,
+      "source_relative_path": "Model_F2/05_Final_F1_F2_Comparison/code/compare_F1_F2_background.py"
+    },
+    {
+      "public_path": "manuscript_figures/data/F1_phase3D_orbits_visual_v2.csv.gz",
+      "git_blob_sha1": "bd112a081dbf864c20e7e285f29daf2ffe1c774e",
+      "bytes": 2844922,
+      "source_relative_path": "Graphic_F1_F_2/data/F1_phase3D_orbits_visual_v2.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/data/F1_phase3D_surface_faces_recalc.csv.gz",
+      "git_blob_sha1": "9ebb085f115ce831977dc69b35504e9434086894",
+      "bytes": 547147,
+      "source_relative_path": "Graphic_F1_F_2/data/F1_phase3D_surface_faces_recalc.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/data/F1_phase3D_surface_faces_visual_v2.csv.gz",
+      "git_blob_sha1": "ecc0341135f0263b4f107e6f967dde6b8d6b0fa8",
+      "bytes": 60240,
+      "source_relative_path": "Graphic_F1_F_2/data/F1_phase3D_surface_faces_visual_v2.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/data/F1_phase3D_surface_vertices_recalc.csv.gz",
+      "git_blob_sha1": "33bcfe65ae5174c09bd508aa7feb2c7db4266304",
+      "bytes": 1030783,
+      "source_relative_path": "Graphic_F1_F_2/data/F1_phase3D_surface_vertices_recalc.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/data/F1_phase3D_surface_vertices_visual_v2.csv.gz",
+      "git_blob_sha1": "3bd890c14d7574c435017fa61f2e07b8a02a6c5c",
+      "bytes": 83781,
+      "source_relative_path": "Graphic_F1_F_2/data/F1_phase3D_surface_vertices_visual_v2.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/data/F2_phase3D_orbits_visual_v2.csv.gz",
+      "git_blob_sha1": "928d77d7377f15cb146deb833d77575b3eb82e5d",
+      "bytes": 2865813,
+      "source_relative_path": "Graphic_F1_F_2/data/F2_phase3D_orbits_visual_v2.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/data/F2_phase3D_surface_faces_recalc.csv.gz",
+      "git_blob_sha1": "1206d8ac7740749f3df91d42e135fa765e8aac5f",
+      "bytes": 608308,
+      "source_relative_path": "Graphic_F1_F_2/data/F2_phase3D_surface_faces_recalc.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/data/F2_phase3D_surface_faces_visual_v2.csv.gz",
+      "git_blob_sha1": "012dcfd057428802af04b7d0aa94e54bd7bd8bb5",
+      "bytes": 51993,
+      "source_relative_path": "Graphic_F1_F_2/data/F2_phase3D_surface_faces_visual_v2.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/data/F2_phase3D_surface_vertices_recalc.csv.gz",
+      "git_blob_sha1": "dc318c638511745806597166421a26783f0239dd",
+      "bytes": 1082630,
+      "source_relative_path": "Graphic_F1_F_2/data/F2_phase3D_surface_vertices_recalc.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/data/F2_phase3D_surface_vertices_visual_v2.csv.gz",
+      "git_blob_sha1": "5f155ee098ed23627a5406f0df54845b8a32bf57",
+      "bytes": 94308,
+      "source_relative_path": "Graphic_F1_F_2/data/F2_phase3D_surface_vertices_visual_v2.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/data/q1_N_five_orbits.csv.gz",
+      "git_blob_sha1": "bed69c2ec852274a9ea31da2809b762dc2b81b2d",
+      "bytes": 353013,
+      "source_relative_path": "Graphic_F1_F_2/data/q1_N_five_orbits.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/data/q2_N_five_orbits.csv.gz",
+      "git_blob_sha1": "d618f3cd590ffd9d2627a90867a6a63621f12d1a",
+      "bytes": 348342,
+      "source_relative_path": "Graphic_F1_F_2/data/q2_N_five_orbits.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/figures/epsilon1_F1_N_paper_square.png",
+      "git_blob_sha1": "b448e154f3075d989144b0b4be4256e4390c7465",
+      "bytes": 146162,
+      "source_relative_path": "Graphic_F1_F_2/figures/epsilon1_F1_N_paper_square.png"
+    },
+    {
+      "public_path": "manuscript_figures/figures/epsilon1_F2_N_paper_square.png",
+      "git_blob_sha1": "e7ed1adca1d3e4fd5f0969e743a0c9a444086379",
+      "bytes": 147854,
+      "source_relative_path": "Graphic_F1_F_2/figures/epsilon1_F2_N_paper_square.png"
+    },
+    {
+      "public_path": "manuscript_figures/figures/F1_conditional_ns_vs_r_Planck_BK_paper_square.png",
+      "git_blob_sha1": "9f44303fd89971ebd4553928852c3d2d469f7181",
+      "bytes": 188108,
+      "source_relative_path": "Graphic_F1_F_2/figures/F1_conditional_ns_vs_r_Planck_BK_paper_square.png"
+    },
+    {
+      "public_path": "manuscript_figures/figures/F1_phase3D_paper_square_recalc.png",
+      "git_blob_sha1": "c5171faab143a0b35f17d5b464af9540f2bc5e80",
+      "bytes": 942743,
+      "source_relative_path": "Graphic_F1_F_2/figures/F1_phase3D_paper_square_recalc.png"
+    },
+    {
+      "public_path": "manuscript_figures/figures/F2_conditional_ns_vs_r_Planck_BK_paper_square.png",
+      "git_blob_sha1": "a2bbebb93415b49c473e929e0ffe9f1a92459440",
+      "bytes": 175196,
+      "source_relative_path": "Graphic_F1_F_2/figures/F2_conditional_ns_vs_r_Planck_BK_paper_square.png"
+    },
+    {
+      "public_path": "manuscript_figures/figures/F2_phase3D_paper_square_recalc.png",
+      "git_blob_sha1": "e57bd6d48232b173fe3ee0fc6a6288ac1f715253",
+      "bytes": 854382,
+      "source_relative_path": "Graphic_F1_F_2/figures/F2_phase3D_paper_square_recalc.png"
+    },
+    {
+      "public_path": "manuscript_figures/figures/Omega_F1_F2_combined_paper_square.png",
+      "git_blob_sha1": "197712116aebad4ea8df6e20947c316ed51801aa",
+      "bytes": 171311,
+      "source_relative_path": "Graphic_F1_F_2/figures/Omega_F1_F2_combined_paper_square.png"
+    },
+    {
+      "public_path": "manuscript_figures/figures/Omega_phi_geo_r_F1_N_paper_square.png",
+      "git_blob_sha1": "a3741ef27b14742f4149fd25e7f3c1ff16f200f7",
+      "bytes": 126893,
+      "source_relative_path": "Graphic_F1_F_2/figures/Omega_phi_geo_r_F1_N_paper_square.png"
+    },
+    {
+      "public_path": "manuscript_figures/figures/Omega_phi_geo_r_F2_N_paper_square.png",
+      "git_blob_sha1": "06291fad81edf1a51dfefe52ef2a8600a54b2f5b",
+      "bytes": 110414,
+      "source_relative_path": "Graphic_F1_F_2/figures/Omega_phi_geo_r_F2_N_paper_square.png"
+    },
+    {
+      "public_path": "manuscript_figures/figures/q_F1_N.png",
+      "git_blob_sha1": "a8e496e3c30d72b0f4dffe1093858fb8b853e296",
+      "bytes": 181516,
+      "source_relative_path": "Graphic_F1_F_2/figures/q_F1_N.png"
+    },
+    {
+      "public_path": "manuscript_figures/figures/q_F2_N.png",
+      "git_blob_sha1": "d3d357eb5d77c9102668b7b9275d2fd02f5f4d5a",
+      "bytes": 185889,
+      "source_relative_path": "Graphic_F1_F_2/figures/q_F2_N.png"
+    },
+    {
+      "public_path": "manuscript_figures/metadata/F2_surface_consistency_check.json",
+      "git_blob_sha1": "fd256f89b07f4bcaa320ab3ee567659055fa57bf",
+      "bytes": 4991,
+      "source_relative_path": "Graphic_F1_F_2/metadata/F2_surface_consistency_check.json"
+    },
+    {
+      "public_path": "manuscript_figures/metadata/F2_surface_mesh_info.json",
+      "git_blob_sha1": "2d749622753bbd9a0fcf257d551f7169af837202",
+      "bytes": 180,
+      "source_relative_path": "Graphic_F1_F_2/metadata/F2_surface_mesh_info.json"
+    },
+    {
+      "public_path": "manuscript_figures/metadata/phase3D_visual_v2.json",
+      "git_blob_sha1": "94397fcee20682083dbb65ef69d484eaeaafce9f",
+      "bytes": 5694,
+      "source_relative_path": "Graphic_F1_F_2/metadata/phase3D_visual_v2.json"
+    },
+    {
+      "public_path": "manuscript_figures/scripts/check_fig2_private_originals.py",
+      "git_blob_sha1": "6a8f8aa3a0ff9c43cbf13549482479e47083add5",
+      "bytes": 8769,
+      "source_relative_path": "Graphic_F1_F_2/scripts/check_fig2_private_originals.py"
+    },
+    {
+      "public_path": "manuscript_figures/scripts/GI_SF_S02_source_system.py",
+      "git_blob_sha1": "ef8a7ee6cbe1adafb1f1d2402496c21a5505b9c6",
+      "bytes": 10482,
+      "source_relative_path": "Graphic_F1_F_2/scripts/GI_SF_S02_source_system.py"
+    },
+    {
+      "public_path": "manuscript_figures/scripts/phase3d_revised.py",
+      "git_blob_sha1": "869a6e4c733b00cb4b5497823c2c518f80a173db",
+      "bytes": 15358,
+      "source_relative_path": "Graphic_F1_F_2/scripts/phase3d_revised.py"
+    },
+    {
+      "public_path": "manuscript_figures/scripts/rebuild_F2_surface_and_q.py",
+      "git_blob_sha1": "34b278a53c7adc1e769611ab0222069e94a4d0bb",
+      "bytes": 16040,
+      "source_relative_path": "Graphic_F1_F_2/scripts/rebuild_F2_surface_and_q.py"
+    },
+    {
+      "public_path": "manuscript_figures/scripts/recalc_F1_surface_and_plot.py",
+      "git_blob_sha1": "1041561c046b2c38c17ae41f90999b679847bbdf",
+      "bytes": 9915,
+      "source_relative_path": "Graphic_F1_F_2/scripts/recalc_F1_surface_and_plot.py"
+    },
+    {
+      "public_path": "manuscript_figures/scripts/refresh_conditional_nsr_2026.py",
+      "git_blob_sha1": "c803e0648e6f764d7080a0fe0572c85f359bed46",
+      "bytes": 7947,
+      "source_relative_path": "Graphic_F1_F_2/scripts/refresh_conditional_nsr_2026.py"
+    },
+    {
+      "public_path": "manuscript_figures/scripts/replot_phase3d_from_csv.py",
+      "git_blob_sha1": "73708843e93f9bc83a2c9dc9cd71d2fdd5f8c6b4",
+      "bytes": 1672,
+      "source_relative_path": "Graphic_F1_F_2/scripts/replot_phase3d_from_csv.py"
+    },
+    {
+      "public_path": "manuscript_figures/tables/F1_phase3D_critical_points_visual_v2.csv",
+      "git_blob_sha1": "66d2509923c6e920846c187aa35472270a481915",
+      "bytes": 165,
+      "source_relative_path": "Graphic_F1_F_2/tables/F1_phase3D_critical_points_visual_v2.csv"
+    },
+    {
+      "public_path": "manuscript_figures/tables/F1_phase3D_selected_cases_visual_v2.csv",
+      "git_blob_sha1": "b4169a9b54cc8e19ef07dae59b58f9f586ecbf36",
+      "bytes": 867,
+      "source_relative_path": "Graphic_F1_F_2/tables/F1_phase3D_selected_cases_visual_v2.csv"
+    },
+    {
+      "public_path": "manuscript_figures/tables/F2_phase3D_critical_points_visual_v2.csv",
+      "git_blob_sha1": "44c21e280fc1482c384c1ca7923dd0f872d3552f",
+      "bytes": 168,
+      "source_relative_path": "Graphic_F1_F_2/tables/F2_phase3D_critical_points_visual_v2.csv"
+    },
+    {
+      "public_path": "manuscript_figures/tables/F2_phase3D_selected_cases_visual_v2.csv",
+      "git_blob_sha1": "153892e9a26e5f4b0c064b7d5e9f04dd11f99a2f",
+      "bytes": 1117,
+      "source_relative_path": "Graphic_F1_F_2/tables/F2_phase3D_selected_cases_visual_v2.csv"
+    }
+  ]
+}

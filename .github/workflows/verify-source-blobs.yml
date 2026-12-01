@@ -1,0 +1,22 @@
+name: Verify original manuscript figure source bytes
+on:
+  pull_request:
+    paths:
+      - 'manuscript_figures/**'
+      - 'comparison/**'
+      - 'validation/SOURCE_MANIFEST.json'
+      - 'validation/verify_source_manifest.py'
+      - '.github/workflows/verify-source-blobs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-byte-identity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify the original Git blob bytes for every staged source asset
+        run: python validation/verify_source_manifest.py

@@ -1,0 +1,39 @@
+name: Figure 2 original CSV provenance and full orbit reintegration
+on:
+  pull_request:
+    paths:
+      - 'manuscript_figures/data/*phase3D_orbits_visual_v2.csv.gz'
+      - 'manuscript_figures/metadata/phase3D_visual_v2.json'
+      - 'manuscript_figures/scripts/check_fig2_private_originals.py'
+      - 'manuscript_figures/scripts/phase3d_revised.py'
+      - 'manuscript_figures/scripts/GI_SF_S02_source_system.py'
+      - '.github/workflows/fig2-exact-original-data.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-original-figure-2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install original homogeneous numerical dependencies
+        run: python -m pip install numpy scipy matplotlib scikit-image
+      - name: Verify original Figure 2 source blobs, energy fractions, and independently reintegrate all ten orbits
+        env:
+          MPLBACKEND: Agg
+          OPENBLAS_NUM_THREADS: '1'
+        run: >-
+          python manuscript_figures/scripts/check_fig2_private_originals.py
+          --source-root manuscript_figures
+          --output validation/output/fig2-original-data
+      - name: Upload full source audit, numerical errors, and regenerated fraction plots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: figure2-exact-original-csv-reintegration
+          path: validation/output/fig2-original-data/
+          if-no-files-found: warn

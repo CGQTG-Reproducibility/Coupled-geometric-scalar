@@ -1,0 +1,20 @@
+name: Archived historical source data checks
+on:
+  pull_request:
+    paths:
+      - 'historical/**'
+      - 'reproduce.py'
+      - '.github/workflows/archive-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Require actual historical CSVs and check saved counts
+        run: python reproduce.py --check

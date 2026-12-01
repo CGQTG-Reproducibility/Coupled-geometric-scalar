@@ -1,0 +1,66 @@
+name: Extended historical and q0 surface audit
+on:
+  push:
+    paths:
+      - 'validation/audit_historical_campaigns.py'
+      - 'validation/audit_q0_surfaces.py'
+      - 'requirements-lock.txt'
+      - '.github/workflows/extended-validation.yml'
+  workflow_dispatch:
+    inputs:
+      recompute_full_meshes:
+        description: 'Recompute original F1/F2 full-resolution q0 meshes'
+        type: boolean
+        default: false
+      resolution_sensitivity:
+        description: 'Recompute coarse-resolution meshes and compare geometry'
+        type: boolean
+        default: false
+      replay_matched_32:
+        description: 'Reintegrate 32 matched local 6D LHS F1/F2 pairs (64 runs)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  extended-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install exact reviewer package versions
+        run: python -m pip install -r requirements-lock.txt
+      - name: Archive integrity and provenance (no stochastic replay claim)
+        run: python validation/audit_historical_campaigns.py
+      - name: Verify the original physical q0 surface data
+        run: python validation/audit_q0_surfaces.py
+      - name: Optional full and resolution checks
+        if: github.event_name == 'workflow_dispatch' && (inputs.recompute_full_meshes || inputs.resolution_sensitivity)
+        shell: bash
+        run: |
+          ARGS=()
+          if [[ "${{ inputs.recompute_full_meshes }}" == "true" ]]; then ARGS+=(--full); fi
+          if [[ "${{ inputs.resolution_sensitivity }}" == "true" ]]; then ARGS+=(--sensitivity); fi
+          python validation/audit_q0_surfaces.py "${ARGS[@]}"
+      - name: Optional matched 32-pair LHS integrations
+        if: github.event_name == 'workflow_dispatch' && inputs.replay_matched_32
+        run: python validation/audit_historical_campaigns.py --replay-matched-32
+      - name: Preserve reports and installed package versions
+        if: always()
+        run: python -m pip freeze > referee-installed-versions-extended.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extended-historical-and-surface-audit
+          path: |
+            validation/output/extended_historical_audit/
+            validation/output/extended_surface_audit/
+            referee-installed-versions-extended.txt
+          if-no-files-found: warn

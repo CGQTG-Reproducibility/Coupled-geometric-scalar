@@ -1,0 +1,220 @@
+{
+  "coordinates": {
+    "x": "phi_dot / sqrt(6H^2+phi_dot^2)",
+    "z": "tanh(phi/sqrt(6alpha))",
+    "U": "X/(1+X), X=(LH)^2"
+  },
+  "surface": "q=epsilon1-1=0; restricted to Omega_r>=0, D>0, C_H>0 (sampled mesh)",
+  "models": {
+    "F1": {
+      "parameters": {
+        "gamma": 0.1,
+        "f0": 0.2658415,
+        "nu": 0.0974924,
+        "alpha": 1.6158544,
+        "Xi": 9.9334485
+      },
+      "orbits": [
+        {
+          "xi": 0.0,
+          "zi": 0.0,
+          "N_exit": 181.49573571723155,
+          "strict_sr": 154.41920698205152,
+          "events": [
+            3.4876350921205774,
+            4.4894040357267215,
+            181.49573571723155
+          ],
+          "solver": "DOP853",
+          "rtol": 3e-11,
+          "atol": 4e-13,
+          "max_step": 0.12,
+          "case": "F1_orbit_1"
+        },
+        {
+          "xi": -0.015,
+          "zi": 0.0,
+          "N_exit": 167.7422610582633,
+          "strict_sr": 140.70406864990076,
+          "events": [
+            3.4866907104619553,
+            4.488750791033296,
+            167.7422610582633
+          ],
+          "solver": "DOP853",
+          "rtol": 3e-11,
+          "atol": 4e-13,
+          "max_step": 0.12,
+          "case": "F1_orbit_2"
+        },
+        {
+          "xi": 0.015,
+          "zi": 0.0,
+          "N_exit": 196.44015747379763,
+          "strict_sr": 169.3236681740422,
+          "events": [
+            3.488575913072968,
+            4.490075811348529,
+            196.44015747379763
+          ],
+          "solver": "DOP853",
+          "rtol": 3e-11,
+          "atol": 4e-13,
+          "max_step": 0.12,
+          "case": "F1_orbit_3"
+        },
+        {
+          "xi": 0.0,
+          "zi": -0.02,
+          "N_exit": 178.95916889787347,
+          "strict_sr": 151.90303847575998,
+          "events": [
+            3.4889609906158827,
+            4.490780087448805,
+            178.95916889787347
+          ],
+          "solver": "DOP853",
+          "rtol": 3e-11,
+          "atol": 4e-13,
+          "max_step": 0.12,
+          "case": "F1_orbit_4"
+        },
+        {
+          "xi": 0.0,
+          "zi": 0.02,
+          "N_exit": 184.08048814849244,
+          "strict_sr": 156.98661807233535,
+          "events": [
+            3.486302131773591,
+            4.488021426188319,
+            184.08048814849244
+          ],
+          "solver": "DOP853",
+          "rtol": 3e-11,
+          "atol": 4e-13,
+          "max_step": 0.12,
+          "case": "F1_orbit_5"
+        }
+      ],
+      "surface_vertices": 8715,
+      "surface_faces": 9213,
+      "solver": "DOP853, rtol=3e-11, atol=4e-13, max_step F1 .12, F2 .10",
+      "source": "F1 GI_SF_S02_source_system.py; F2 compact system from F2 Stage3 model"
+    },
+    "F2": {
+      "parameters": {
+        "gamma": 44.14338802881857,
+        "f0": 0.40811810026457634,
+        "nu": 0.009628080068262896,
+        "alpha": 0.234656440444028,
+        "Xi": 1.80821016343464
+      },
+      "orbits": [
+        {
+          "xi": 0.0,
+          "zi": 0.0,
+          "N_exit": 119.25563413150748,
+          "strict_sr": 91.37592315134938,
+          "events": [
+            2.607181431772601,
+            3.792906841393595,
+            119.25563413150748
+          ],
+          "solver": "DOP853",
+          "rtol": 3e-11,
+          "atol": 4e-13,
+          "max_step": 0.1,
+          "case": "F2_orbit_1"
+        },
+        {
+          "xi": -0.012,
+          "zi": 0.08,
+          "N_exit": 99.7047845794753,
+          "strict_sr": 71.95043757164194,
+          "events": [
+            2.5955272366099393,
+            3.7813825104270635,
+            99.7047845794753
+          ],
+          "solver": "DOP853",
+          "rtol": 3e-11,
+          "atol": 4e-13,
+          "max_step": 0.1,
+          "case": "F2_orbit_2"
+        },
+        {
+          "xi": 0.02,
+          "zi": 0.08,
+          "N_exit": 161.54998611247314,
+          "strict_sr": 133.47842522182333,
+          "events": [
+            2.6043691847551314,
+            3.7899244490644537,
+            161.54998611247314
+          ],
+          "solver": "DOP853",
+          "rtol": 3e-11,
+          "atol": 4e-13,
+          "max_step": 0.1,
+          "case": "F2_orbit_3"
+        },
+        {
+          "xi": -0.012,
+          "zi": -0.08,
+          "N_exit": 99.6198106653424,
+          "strict_sr": 71.83217556692165,
+          "events": [
+            2.6120909868530147,
+            3.797943919948161,
+            99.6198106653424
+          ],
+          "solver": "DOP853",
+          "rtol": 3e-11,
+          "atol": 4e-13,
+          "max_step": 0.1,
+          "case": "F2_orbit_4"
+        },
+        {
+          "xi": 0.02,
+          "zi": -0.08,
+          "N_exit": 159.90141850952824,
+          "strict_sr": 131.84212414975394,
+          "events": [
+            2.6203660902538397,
+            3.805927700099189,
+            159.90141850952824
+          ],
+          "solver": "DOP853",
+          "rtol": 3e-11,
+          "atol": 4e-13,
+          "max_step": 0.1,
+          "case": "F2_orbit_5"
+        }
+      ],
+      "surface_vertices": 9597,
+      "surface_faces": 8391,
+      "solver": "DOP853, rtol=3e-11, atol=4e-13, max_step F1 .12, F2 .10",
+      "source": "F1 GI_SF_S02_source_system.py; F2 compact system from F2 Stage3 model"
+    }
+  },
+  "plot_style": {
+    "main_axes": {
+      "x": [
+        -1,
+        1
+      ],
+      "z": [
+        -1,
+        1
+      ],
+      "U": [
+        0,
+        1.02
+      ]
+    },
+    "inset": "real x-z trajectory projection for 0 <= N <= 0.30, no offsets",
+    "critical_points": "P_SF+ and P_SF- at respective model parameter values, PG(z) asymptotic",
+    "surface_mesh_step": 2,
+    "f1_and_f2_use_same_U": true
+  }
+}

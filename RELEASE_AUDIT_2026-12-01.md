@@ -1,7 +1,7 @@
 # Release audit — 2026-12-01
 
 ## Scope and evidence
-- Source branch: `referee/initial-reproducibility-package-20261201`; PR #1 remains a draft.
+- Source branch: `referee/initial-reproducibility-package-20261201`; PR #1 is the reviewed integration vehicle.
 - Most recent manuscript located in available research files: `DS_GI_SF_coupled_Geo_to_scalar_v3_6.2.pdf`, dated **2026-11-22**, 79 pages. A manuscript revised after this date has not been supplied for a definitive line-by-line comparison.
 - Original reference PNGs, tables, compressed datasets, source scripts and programmatic figure-family map are listed in `MANUSCRIPT_FIGURE_MAP.md`. This is not yet a certified 1:1 mapping to the manuscript's final figure numbers and captions.
 
@@ -23,8 +23,8 @@
 - Original manuscript v3.6.2 contains unresolved cross-reference `Appendix ??` on p. 29 and additional unresolved reference in Appendix A (p. 38). Fix these before submission.
 - Important: the v3.6.2 Introduction/Abstract and conclusion are unfinished. No claim is made that this PDF is the final submitted version.
 
-## Privacy: blocking release
-The first 51 commits inspected in PR #1 include the connected account's **personal email address in Git author metadata**. The private email is intentionally not repeated here. This remains exposed in the public PR history. Do not merge this history without the author's affirmative decision to publish that identity, or a properly executed, independently verified history replacement. Merely changing the current GitHub profile settings will not remove email from old commit objects; squash merging does not by itself make the public PR history disappear.
+## Privacy: author-approved historical disclosure
+The first 51 commits inspected in PR #1 include an identifiable personal email in Git author metadata. The address is intentionally not repeated in this audit. **On 2026-12-01 the repository owner expressly chose Option A: retain the existing history and accept its public exposure.** This clears the disclosure decision for integration, not the technical fact of public visibility. Future email settings must be changed in GitHub Settings > Emails and in the local Git configuration; the repository connector cannot change account-level email settings.
 
 ## Python environment
 - Source: successful GitHub Actions run 46640139961 on 2026-12-01, artifact 15485816176 (captured `referee-installed-versions.txt`).
@@ -32,13 +32,15 @@ The first 51 commits inspected in PR #1 include the connected account's **person
 - Recheck CI on new head after lock modification. No wheel hashes, OS image digest, or exact Python 3.11 patch version have yet been pinned.
 
 ## License and archival
-Before a public license grant, determine that the depositor has permission to license every code and data asset, including archived contributor scripts and third-party material. Suggested code: MIT; original numerical datasets: CC BY 4.0; note images and third-party content may need separate permission. Do not publish a blanket license prematurely.
+A blanket license should not be inferred. The owner has authorized publication of the research reproducibility package, but contributor rights for all archived scientific programs/data have not been independently established. This repository intentionally does not apply MIT/CC BY 4.0 to every historical asset without that verification. MIT for rights-cleared original code and CC BY 4.0 for rights-cleared original data remain suggested future choices. Absence of a LICENSE grant must not be presented as open-source licensing.
 
-## Release gate (NOT PASSED)
-- [ ] Author-approved correspondence with final manuscript version: every figure/table/caption/parameter
-- [ ] Public commit identity review and either accepted disclosure or clean-history replacement
-- [ ] Rights-cleared license grant
-- [ ] New exact-lock CI pass at latest head
-- [ ] Tag immutable release SHA and then merge PR #1 safely
+## Publication and editorial follow-up
+- [x] Author has frozen numerical programs, figures, reference parameters and original compressed data for Section VI; no scientific modification intended.
+- [x] Historical email exposure expressly accepted for current public Git history.
+- [x] Exact package versions captured from Actions; seven checks succeeded on commit `caba315a839249f300128a134cf61675d34e487b`.
+- [ ] Verify automated checks at any later integration head; record the full resulting commit SHA.
+- [ ] Confirm precise caption/table correspondence against any later manuscript revision; this is editorial, not a reason to alter frozen numerical assets.
+- [ ] Clarify contributor rights before making a broad MIT or CC BY 4.0 licensing grant.
+- [ ] Optional tag and DOI archive when journal submission metadata and rights are settled.
 
-**The existence of a successful historical CI run is not evidence that these final gates are passed.**
+**Scientific numerical reproduction and rights to reuse third-party material are distinct questions.**

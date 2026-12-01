@@ -22,6 +22,12 @@
       "source_relative_path": "Graphic_F1_F_2/data/F1_phase3D_surface_faces_visual_v2.csv.gz"
     },
     {
+      "public_path": "manuscript_figures/data/F1_phase3D_surface_vertices_recalc.csv.gz",
+      "git_blob_sha1": "33bcfe65ae5174c09bd508aa7feb2c7db4266304",
+      "bytes": 1030783,
+      "source_relative_path": "Graphic_F1_F_2/data/F1_phase3D_surface_vertices_recalc.csv.gz"
+    },
+    {
       "public_path": "manuscript_figures/data/F1_phase3D_surface_vertices_visual_v2.csv.gz",
       "git_blob_sha1": "3bd890c14d7574c435017fa61f2e07b8a02a6c5c",
       "bytes": 83781,
@@ -56,6 +62,18 @@
       "git_blob_sha1": "d618f3cd590ffd9d2627a90867a6a63621f12d1a",
       "bytes": 348342,
       "source_relative_path": "Graphic_F1_F_2/data/q2_N_five_orbits.csv.gz"
+    },
+    {
+      "public_path": "manuscript_figures/figures/epsilon1_F1_N_paper_square.png",
+      "git_blob_sha1": "b448e154f3075d989144b0b4be4256e4390c7465",
+      "bytes": 146162,
+      "source_relative_path": "Graphic_F1_F_2/figures/epsilon1_F1_N_paper_square.png"
+    },
+    {
+      "public_path": "manuscript_figures/figures/epsilon1_F2_N_paper_square.png",
+      "git_blob_sha1": "e7ed1adca1d3e4fd5f0969e743a0c9a444086379",
+      "bytes": 147854,
+      "source_relative_path": "Graphic_F1_F_2/figures/epsilon1_F2_N_paper_square.png"
     },
     {
       "public_path": "manuscript_figures/figures/F1_conditional_ns_vs_r_Planck_BK_paper_square.png",
@@ -100,18 +118,6 @@
       "source_relative_path": "Graphic_F1_F_2/figures/Omega_phi_geo_r_F2_N_paper_square.png"
     },
     {
-      "public_path": "manuscript_figures/figures/epsilon1_F1_N_paper_square.png",
-      "git_blob_sha1": "b448e154f3075d989144b0b4be4256e4390c7465",
-      "bytes": 146162,
-      "source_relative_path": "Graphic_F1_F_2/figures/epsilon1_F1_N_paper_square.png"
-    },
-    {
-      "public_path": "manuscript_figures/figures/epsilon1_F2_N_paper_square.png",
-      "git_blob_sha1": "e7ed1adca1d3e4fd5f0969e743a0c9a444086379",
-      "bytes": 147854,
-      "source_relative_path": "Graphic_F1_F_2/figures/epsilon1_F2_N_paper_square.png"
-    },
-    {
       "public_path": "manuscript_figures/figures/q_F1_N.png",
       "git_blob_sha1": "a8e496e3c30d72b0f4dffe1093858fb8b853e296",
       "bytes": 181516,
@@ -142,16 +148,16 @@
       "source_relative_path": "Graphic_F1_F_2/metadata/phase3D_visual_v2.json"
     },
     {
-      "public_path": "manuscript_figures/scripts/GI_SF_S02_source_system.py",
-      "git_blob_sha1": "ef8a7ee6cbe1adafb1f1d2402496c21a5505b9c6",
-      "bytes": 10482,
-      "source_relative_path": "Graphic_F1_F_2/scripts/GI_SF_S02_source_system.py"
-    },
-    {
       "public_path": "manuscript_figures/scripts/check_fig2_private_originals.py",
       "git_blob_sha1": "6a8f8aa3a0ff9c43cbf13549482479e47083add5",
       "bytes": 8769,
       "source_relative_path": "Graphic_F1_F_2/scripts/check_fig2_private_originals.py"
+    },
+    {
+      "public_path": "manuscript_figures/scripts/GI_SF_S02_source_system.py",
+      "git_blob_sha1": "ef8a7ee6cbe1adafb1f1d2402496c21a5505b9c6",
+      "bytes": 10482,
+      "source_relative_path": "Graphic_F1_F_2/scripts/GI_SF_S02_source_system.py"
     },
     {
       "public_path": "manuscript_figures/scripts/phase3d_revised.py",

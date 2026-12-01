@@ -44,6 +44,45 @@ def archive_audit(path):
         out["interpretation"]="Archive provenance and numerical identities verified; historic randomized integration sequence NOT replayed"
         return out
 
+
+def manuscript_survey_audit(root):
+    """Check all four ORIGINAL per-trial tables underlying 114/244 and 105/239."""
+    choices=[
+      [("validation/surveys/F1_exploratory_212.csv"),("GI_SF_search_cascade/Model_F1/Sol4/tables/GI_SF_S04_clasificacion_individual_todas_muestras.csv"),212,82,"F1"],
+      [("validation/surveys/F1_local_32.csv"),("GI_SF_search_cascade/Model_F1/Sol4/tables/GI_SF_S04_robustez_local_conjunta_32.csv"),32,32,"F1"],
+      [("validation/surveys/F2_exploratory_143.csv"),("GI_SF_search_cascade/Model_F2/04_Viable_Region/results/sampled_parameters.csv"),143,39,"F2"],
+      [("validation/surveys/F2_near_96.csv"),("GI_SF_search_cascade/Model_F2/04_Viable_Region/results/near96.csv"),96,66,"F2"]
+    ]
+    expected_shas=["0f4e8e99eef8838e49a5d6bc6895f9c88710bce8",
+                   "a58b84c7541e115b8c9a0f853e76031761373ce0",
+                   "b0640476fa5a5ed6031a678405ab4c64ebe629cb",
+                   "57b47986bbb87aa684a1e9c2eea845b7fda0dc49"]
+    reports=[]
+    for i,(public,private,n_expected,complete_expected,model) in enumerate(choices):
+        path=next((root/p for p in (public,private) if (root/p).is_file()),None)
+        if path is None:
+            raise FileNotFoundError("Missing original manuscript survey: "+public+" OR "+private)
+        data=path.read_bytes()
+        blob=b"blob "+str(len(data)).encode()+b"\0"+data
+        sha=hashlib.sha1(blob).hexdigest()
+        if sha!=expected_shas[i]:raise AssertionError(f"Original blob identity mismatch: {path}")
+        with path.open(newline="",encoding="utf-8-sig") as fp: rows=list(csv.DictReader(fp))
+        count=len(rows)
+        if model=="F1":
+            comp=sum(str(x["complete_cascade_60"]).strip().lower()=="true" for x in rows)
+        else:
+            comp=sum(x["classification"]=="COMPLETE_60" for x in rows)
+        if (count,comp)!=(n_expected,complete_expected):
+            raise AssertionError(f"Manuscript campaign mismatch {path}: {(count,comp)} != {(n_expected,complete_expected)}")
+        reports.append({"source":str(path.relative_to(root)),"sha1_git_blob":sha,"trials":count,"complete":comp,"model":model})
+    totals={m:{"trials":sum(x["trials"] for x in reports if x["model"]==m),
+               "complete":sum(x["complete"] for x in reports if x["model"]==m)}
+            for m in ("F1","F2")}
+    if totals!={"F1":{"trials":244,"complete":114},"F2":{"trials":239,"complete":105}}:
+        raise AssertionError("Published Table IV independent campaign counts inconsistent")
+    return {"tables":reports,"totals":totals,
+            "note":"F1 212+32 and F2 143+96 independent survey summaries; separate from 32 PAIRED six-dimensional LHS samples"}
+
 def find_sources(base):
     options=[base/"comparison"/"compare_F1_F2_background.py",
              base/"GI_SF_search_cascade"/"Model_F2"/"05_Final_F1_F2_Comparison"/"code"/"compare_F1_F2_background.py"]
@@ -105,6 +144,7 @@ def main():
                       "No global success probability or connected viable volume follows from the samples"]}
     if arc.is_file():report["historical_archive"]=archive_audit(arc)
     else:report["historical_archive"]="NOT_AVAILABLE: pass --archive /path/to/historical_source_public.zip"
+    report["manuscript_independent_surveys"]=manuscript_survey_audit(root)
     if a.replay_matched_32:report["matched_32_new_integrations"]=replay_32(root,out)
     (out/"audit_summary.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))

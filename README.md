@@ -2,11 +2,11 @@
 
 **Public GitHub repository for the numerical homogeneous F1/F2 analysis of coupled cosmological generalized quasi-topological gravity (CGQTG).** Scientific source data and original solver scripts are supplied without any new parameter search.
 
-> **Status: Draft PR #1; successful automatic background and Figure 2 numerical reproduction.** Do not cite this branch as a final archival release before the manuscript version, figure map, version tag, and public author metadata are reviewed.
+> **Status: reproducible numerical package.** The F1/F2 scientific datasets, programs and reference figures are frozen for the manuscript's Section VI. The material is pinned by the Git commit used in any particular analysis; the final journal manuscript and DOI, if any, are separate versioned objects. The source-to-manuscript crosswalk is documented in `RELEASE_AUDIT_2026-12-01.md`.
 
 ## How a referee reproduces the numerical analysis
 
-On a machine with Python 3.11 and internet access, download or clone the **released** repository after PR #1 has been merged. From the repository root:
+On a machine with Python 3.11 and internet access, clone the repository. From the repository root:
 
 ```bash
 python -m pip install -r requirements-lock.txt
@@ -64,6 +64,6 @@ Before claiming an archived paper release, verify mapping between *final manuscr
 
 ## Privacy and preservation
 
-The public historical ZIP substitutes account-identifying text in four documented files without changing physical formulae or numerical data. **A GitHub organization does not anonymize Git commit authors**; review `PRIVACY_REVIEW.md` before announcing or permanently archiving this publicly accessible repository.
+The public historical ZIP substitutes account-identifying text in four documented files without changing physical formulae or numerical data. **A GitHub organization does not anonymize Git commit authors**. On 2026-12-01 the repository owner expressly chose to preserve the existing public commit author metadata, accepting the previously exposed personal email. This does not change older commits. To protect future commits, configure GitHub's email privacy and local Git `user.email` to an account-specific GitHub `noreply` address; these account settings cannot be configured by this repository.
 
 Contact the paper's corresponding author through the published paper, not via a private development repository.

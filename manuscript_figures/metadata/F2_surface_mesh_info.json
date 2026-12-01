@@ -1,0 +1,12 @@
+{
+  "grid": [
+    128,
+    170,
+    230
+  ],
+  "initial_faces": 141668,
+  "physical_faces": 92078,
+  "visible_faces": 92077,
+  "physical_components": 4,
+  "visible_components": 3
+}

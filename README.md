@@ -1,51 +1,69 @@
-# Coupled geometric–scalar inflation: F1/F2 numerical reproducibility
+# Coupled geometric–scalar inflation — referee reproducibility package
 
-Public **referee draft** for the *homogeneous background* analysis of coupled cosmological generalized quasi-topological gravity (CGQTG).
+**Public GitHub repository for the numerical homogeneous F1/F2 analysis of coupled cosmological generalized quasi-topological gravity (CGQTG).** Scientific source data and original solver scripts are supplied without any new parameter search.
 
-> **Release status: VALIDATED CORE; INCOMPLETE ORIGINAL-DATA ARCHIVE.**
-> The original source integrators re-integrate all 10 reference F1/F2 trajectories, and GitHub Actions regenerates the principal background-figure families. The original, large per-sample figure-2 orbital CSV.gz files and some high-resolution recalculated 3D surfaces are **not yet in the public archive**. Do not treat this draft as a final full-provenance research release.
+> **Status: Draft PR #1; successful automatic background and Figure 2 numerical reproduction.** Do not cite this branch as a final archival release before the manuscript version, figure map, version tag, and public author metadata are reviewed.
 
-## Quick start — no new stochastic searches
+## How a referee reproduces the numerical analysis
 
-Requires Python 3.11 or compatible runtime:
+On a machine with Python 3.11 and internet access, download or clone the **released** repository after PR #1 has been merged. From the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
 python reproduce_all.py
 ```
 
-The program, in order, (i) verifies `historical_source_public.zip` and saved trial counts, (ii) checks **34** originally-sourced reference scripts, tables, compressed datasets and PNGs by their exact Git blob hashes, (iii) numerically re-integrates **all 10 original F1/F2 FLRW trajectories**, validating numerical exits and event crossings against `manuscript_figures/metadata/phase3D_visual_v2.json`, and (iv) renders q(N), epsilon diagnostics, signed 3F-normalized energy fractions, 3D visual-mesh portraits and conditional homogeneous ns-r proxy plots. Outputs are placed in `validation/output/`.
+All outputs are written under `validation/output/`. The command runs, **in order**:
 
-No script changes the physical equations or launches the original 5,181-point historical search.
+1. `python reproduce.py --check` — verify the original privacy-reviewed historical archive SHA256/CRC, all 57 archived entries, 1,169 first-round trials / 315 `COMPLETE_60`, 4,012 alpha-sensitivity trials / 1,177 `COMPLETE_60`, and the energy identities of 20 retained candidates.
+2. `python validation/verify_source_manifest.py` — verify Git blob hashes and exact original bytes of **38** manuscript-figure programs, compressed source datasets, tables, metadata and figure PNGs.
+3. `python manuscript_figures/scripts/check_fig2_private_originals.py --source-root manuscript_figures --output validation/output/fig2-original-data` — verify *both exact original orbital CSV.gz inputs*, reconstruct original signed scalar/geometric/radiation Friedmann fractions, and reintegrate five F1 plus five F2 orbits. Checks the original sampled trajectories at matched e-folds; produces `fig2_source_audit.json` and two reconstructed energy-fraction figures.
+4. `python validation/reintegrate_manuscript_orbits.py --all` — regenerate all ten reference F1/F2 trajectories, confirm regularity, and compare exit and intermediate acceleration-event times to the original metadata.
+5. `python validation/compare_independent_solver.py` — independently coded homogeneous background implementation checks the central F1/F2 exit times.
+6. `python validation/regenerate_manuscript_figures.py` — regenerate F1/F2 q(N), epsilon diagnostics, signed 3F-normalized energy fractions, phase portraits using the *stored original mesh*, and conditional Hubble-flow ns-r proxy plots. Outputs newly rendered numerical plots; **not pixel-identical historical PNGs**.
 
-## Existing source files and data
+Each command raises an error on numerical inconsistencies. The automatically executed `One-command referee reproduction` GitHub Actions workflow runs the same sequence on a clean checkout, installs dependencies and publishes the resulting figures, reports, and `pip freeze` environment list as a downloadable run artifact.
 
-- `historical_source_public.zip`: 57 privacy-reviewed historical archive entries, including original search scripts and CSV results.
-- `reproduce.py --check`: validates 1,169 first-round trials / 315 `COMPLETE_60`, and 4,012 alpha-sensitivity trials / 1,177 `COMPLETE_60`; also checks 20 archived candidate-energy identities.
-- `manuscript_figures/scripts/`: original F1/F2 homogeneous model and manuscript-figure programs, including exact-orbit, surface, Fig. 2 original-source checker and conditional observational proxy code.
-- `manuscript_figures/data/`: original stored q(N) five-orbit CSV.gz files and original reduced and recalculated surface *faces* meshes plus reduced (visual) vertex meshes. Not every high-resolution binary input is present.
-- `manuscript_figures/metadata/phase3D_visual_v2.json`: the original five orbits per model, parameters and integration-event reference values.
-- `manuscript_figures/figures/`: **11 byte-identical** reference PNG plots (F1/F2 phase portraits, q(N), epsilon, energy fractions, conditional ns-r and combined fraction figure).
-- `validation/SOURCE_MANIFEST.json` + `validation/verify_source_manifest.py`: full byte-level Git object identity audit for **34** original transferred source/data/image files.
-- `comparison/compare_F1_F2_background.py`: original independent comparative background code.
+**Reviewers need not repeat all 5,181 historical randomized search trials** to reproduce the saved trajectories and displayed figures. The raw per-trial tables and original generator scripts are provided for examination and optional extended replay.
 
-## Numerical verification already run by GitHub Actions
+## Data, programs, and figure provenance
 
-**FLRW homogeneous orbits:** 5/5 F1 and 5/5 F2 exit times agree with the archived values, within specified tolerances. The archived central orbit exit times are approximately 181.495735717 (F1) and 119.255634132 (F2) e-folds.
+- `historical_source_public.zip` — 57 original-history source/data artifacts (with four documented privacy-only text replacements); full CSV records and original search and optimization programs.
+- `manuscript_figures/scripts/` — pre-existing Python source equations and plotting/validation drivers for F1/F2, including `phase3d_revised.py`, `GI_SF_S02_source_system.py`, `check_fig2_private_originals.py`, `rebuild_F2_surface_and_q.py`, `recalc_F1_surface_and_plot.py`, and `refresh_conditional_nsr_2026.py`.
+- `manuscript_figures/data/` — both *exact original* `F1_phase3D_orbits_visual_v2.csv.gz` and `F2_phase3D_orbits_visual_v2.csv.gz`, the F1/F2 original high-resolution `*_surface_vertices_recalc.csv.gz`, original surface faces/visual meshes and q(N) five-orbit CSV.gz datasets.
+- `manuscript_figures/metadata/phase3D_visual_v2.json` — parameters, initial data and exit/crossing times for five trajectories per model.
+- `manuscript_figures/figures/` — 11 original, byte-identical scientific reference PNGs.
+- `comparison/compare_F1_F2_background.py` — second, separately implemented homogeneous numerical solver.
+- `validation/SOURCE_MANIFEST.json` — 38 files individually identified with their *unchanged* Git blob hashes and sizes; used by `verify_source_manifest.py`.
+- `validation/output/` — generated only during execution and intentionally not treated as original source data.
 
-**Conditional homogeneous Hubble-flow diagnostics, at N_end - 60:** F1 `(ns,r) ≈ (0.966418,0.005307)`; F2 `(ns,r) ≈ (0.966247,0.000806)`. These use *canonical first-order GR-based background proxies*, **not** predictions for the coupled theory's primordial perturbation spectra.
+The scientific checks preserve original source bytes and do not require access to any private GitHub repository. The audit’s Figure 2 check confirms original source identity, actual sampled background tracks, and dynamical reintegration rather than only visual agreement.
 
-GitHub Actions generates the curves from the source equations and parameter data; its regenerated images are **not claimed to be pixel-identical** with historical plotting output. Review CI artifacts `flrw-f1-f2-orbit-regression` and `regenerated-F1-F2-manuscript-figure-families`.
+## Verified GitHub Actions numerical results
 
-## Important remaining limits (not concealed)
+The following have completed with **PASS** in the public PR:
 
-1. The original private-repository figure-2 files `F1_phase3D_orbits_visual_v2.csv.gz` (2,844,922 bytes) and `F2_phase3D_orbits_visual_v2.csv.gz` (2,865,813 bytes) are **not** in the public branch. The existing `check_fig2_private_originals.py` cannot establish byte-for-byte data provenance until they are added.
-2. The recalculated higher-resolution phase-space surface *vertex* CSV.gz files, approximately 1 MB each, are not in the public archive; the supplied `visual_v2` meshes permit regeneration of comparable, lower-resolution 3D visualizations.
-3. Full independent *theory-level implementation*, full historical random/adaptive generator replay, and perturbative stability / primordial-spectrum predictions are not part of this package.
-4. The exact final manuscript figure/table-to-source-file mapping and complete environment lock still require referee-release sign-off.
+- Original historical source/data integrity and counts.
+- Original manuscript-source Git blob integrity.
+- Original Figure 2 full-data provenance, signed energy fractions and all ten orbit reintegrations.
+- All ten F1/F2 homogeneous orbit exits and acceleration-event comparisons.
+- Independent second background implementation, central-exit absolute differences of approximately `2.44e-8` (F1) and `9.49e-9` (F2) e-folds.
+- Regeneration of the six main background figure families and the full `python reproduce_all.py` sequence.
 
-## Privacy and reproducibility conventions
+Reference central orbit exits: F1 `N_exit ≈ 181.495735717`; F2 `N_exit ≈ 119.255634132`.
 
-The public historical archive contains documented **privacy-only** substitutions in four text artifacts. Numerical arrays and formula-bearing source code are unchanged. Author name/email fields within future Git commits and final DOI deposit must be inspected separately.
+At `N_end-60`, the *conditional GR-based homogeneous Hubble-flow proxies* are F1 `(ns,r) ≈ (0.966418,0.005307)`; F2 `(ns,r) ≈ (0.966247,0.000806)`. **These are not computed primordial scalar/tensor spectra of the coupled CGQTG theory.**
 
-The manuscript's conclusions about regular *homogeneous* exit and conditional diagnostics must not be extended to full quantum or cosmological-perturbation viability without a separate calculation.
+## Scope and limits
+
+A successful reproduction establishes the consistency and reproducibility of the **homogeneous FLRW numerical evidence and the listed figures**, not stability of inhomogeneous perturbations, absence of ghosts/gradient instabilities, past-geodesic completeness, reheating, or exact primordial-spectrum predictions. The original randomized proposal sequence for all historical experiments has *not* been re-executed, although raw trials and algorithms are archived.
+
+The existing Python dependency list is constrained by version ranges, not yet locked to a unique environment file; GitHub Actions writes an actual installed-package freeze to each execution artifact.
+
+Before claiming an archived paper release, verify mapping between *final manuscript* figures/tables and public outputs, pin a final release commit/tag, select a reuse license, review commit author metadata and optionally deposit a DOI-citable Zenodo snapshot.
+
+## Privacy and preservation
+
+The public historical ZIP substitutes account-identifying text in four documented files without changing physical formulae or numerical data. **A GitHub organization does not anonymize Git commit authors**; review `PRIVACY_REVIEW.md` before announcing or permanently archiving this publicly accessible repository.
+
+Contact the paper's corresponding author through the published paper, not via a private development repository.
